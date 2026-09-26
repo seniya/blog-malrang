@@ -38,7 +38,7 @@ export const posts = sqliteTable(
     excerpt: text("excerpt").notNull().default(""),
     content: text("content").notNull(),
     coverImageUrl: text("cover_image_url"),
-    status: text("status", { enum: ["draft", "published"] })
+    status: text("status", { enum: ["draft", "private", "published"] })
       .notNull()
       .default("draft"),
     publishedAt: integer("published_at", { mode: "timestamp_ms" }),
@@ -47,10 +47,10 @@ export const posts = sqliteTable(
   (table) => [
     uniqueIndex("posts_slug_unique").on(table.slug),
     index("posts_status_published_at_idx").on(table.status, table.publishedAt),
-    check("posts_status_check", sql`${table.status} in ('draft', 'published')`),
+    check("posts_status_check", sql`${table.status} in ('draft', 'private', 'published')`),
     check(
       "posts_published_at_check",
-      sql`(${table.status} = 'published' and ${table.publishedAt} is not null) or (${table.status} = 'draft' and ${table.publishedAt} is null)`,
+      sql`(${table.status} = 'published' and ${table.publishedAt} is not null) or (${table.status} in ('draft', 'private') and ${table.publishedAt} is null)`,
     ),
   ],
 );

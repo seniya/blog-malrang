@@ -87,7 +87,7 @@ export function listPublishedPostsByTag(database: PostRepository, tagSlug: strin
 }
 
 /** Admin-only query boundary; callers must perform authorization before calling. */
-export function listAllPosts(database: PostRepository, filters?: { status?: "draft" | "published"; search?: string }): Post[] {
+export function listAllPosts(database: PostRepository, filters?: { status?: "draft" | "private" | "published"; search?: string }): Post[] {
   const conditions = [];
   if (filters?.status) conditions.push(eq(posts.status, filters.status));
   if (filters?.search) {
@@ -121,7 +121,7 @@ export function updatePost(database: PostRepository, id: string, input: PostUpda
     const current = getPostById(target, id);
     if (!current) return undefined;
     const nextStatus = parsed.status ?? current.status;
-    const nextPublishedAt = nextStatus === "draft" ? null : parsed.publishedAt ?? current.publishedAt ?? new Date();
+    const nextPublishedAt = nextStatus === "published" ? parsed.publishedAt ?? current.publishedAt ?? new Date() : null;
     const post = target.update(posts).set({ ...postValues, status: nextStatus, publishedAt: nextPublishedAt, updatedAt: new Date() }).where(eq(posts.id, id)).returning().get();
     if (categoryIds !== undefined || tagIds !== undefined) {
       const currentTaxonomy = getPostTaxonomy(target, id);

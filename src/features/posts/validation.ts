@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const postStatusSchema = z.enum(["draft", "published"]);
+export const postStatusSchema = z.enum(["draft", "private", "published"]);
 
 export const postInputSchema = z.object({
   title: z.string().trim().min(1).max(200),

@@ -11,7 +11,7 @@ export function adminJson<T>(body: T, init?: ResponseInit) {
 }
 
 export const postListQuerySchema = z.object({
-  status: z.enum(["draft", "published"]).optional(),
+  status: z.enum(["draft", "private", "published"]).optional(),
   search: z.string().trim().max(100).optional(),
 });
 
