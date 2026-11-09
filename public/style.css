@@ -1,0 +1,33 @@
+html {
+  color-scheme: light;
+}
+
+body {
+  max-width: 48rem;
+  margin: 1.5rem 1rem;
+  font-family: "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+pre {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid;
+  padding: 0.3em 0.5em;
+  text-align: left;
+}

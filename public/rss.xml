@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>말랑의 블로그</title>
+    <link>https://blog.malrang.net</link>
+    <description>개발과 일상을 기록하는 개인 블로그</description>
+    <language>ko</language>
+    <item>
+      <title>휙 Hwik 1.0 — 사진을 휙휙 넘겨 보는 Windows 사진 뷰어</title>
+      <link>https://blog.malrang.net/posts/hwik-photo-viewer</link>
+      <description>실행 파일 하나, 1 MB도 안 되는 가벼운 Windows 사진 뷰어 휙 Hwik 1.0을 소개하고 내려받을 수 있게 올려 둡니다.</description>
+      <pubDate>Sat, 26 Sep 2026 05:26:34 GMT</pubDate>
+      <guid isPermaLink="true">https://blog.malrang.net/posts/hwik-photo-viewer</guid>
+    </item>
+  </channel>
+</rss>

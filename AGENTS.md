@@ -1,9 +1,9 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Static HTML blog
 
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- The site is hand-written HTML in `public/`. Do not add an application framework, JavaScript, a build step, or a database.
+- Use semantic HTML and minimal shared CSS in `public/style.css`. Keep Korean text readable with the existing font stack.
+- Production uses the existing `malrang-www` Nginx with `deploy/blog.conf`; Caddy handles HTTPS. `compose.yaml` is only a local preview.
+- Preserve existing post URLs, attachment URLs, RSS GUIDs, and published content.
+- Publish only files intentionally placed in `public/`. Never publish `data/`, `backups/`, `.env`, or private drafts.
+- Follow `docs/WRITING.md` for manual publishing and `docs/DEPLOYMENT.md` for server changes and rollback.
+- Validate internal links, downloads, XML feeds, HTTP status codes, and mobile layout after relevant changes.

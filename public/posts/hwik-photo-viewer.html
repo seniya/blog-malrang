@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>휙 Hwik 1.0 — 사진을 휙휙 넘겨 보는 Windows 사진 뷰어 — 말랑의 블로그</title>
+<meta name="description" content="실행 파일 하나, 1 MB도 안 되는 가벼운 Windows 사진 뷰어 휙 Hwik 1.0을 소개하고 내려받을 수 있게 올려 둡니다.">
+<link rel="canonical" href="https://blog.malrang.net/posts/hwik-photo-viewer">
+<link rel="stylesheet" href="/style.css">
+<link rel="alternate" type="application/rss+xml" title="말랑의 블로그" href="/rss.xml">
+</head>
+<body>
+<header>
+<nav aria-label="사이트"><a href="/">글 목록</a> · <a href="/about.html">소개</a> · <a href="/rss.xml">RSS</a></nav>
+</header>
+<main>
+<article>
+<header>
+<h1>휙 Hwik 1.0 — 사진을 휙휙 넘겨 보는 Windows 사진 뷰어</h1>
+<p><time datetime="2026-09-26">2026-09-26</time></p>
+<p>실행 파일 하나, 1 MB도 안 되는 가벼운 Windows 사진 뷰어 휙 Hwik 1.0을 소개하고 내려받을 수 있게 올려 둡니다.</p>
+<p><a href="/categories/software">만든 프로그램</a> · <a href="/tags/photo-viewer">사진 뷰어</a> · <a href="/tags/windows">Windows</a> · <a href="/tags/hwik">휙 Hwik</a></p>
+</header>
+<p><img src="/uploads/hwik/icon.png" alt="휙 Hwik 아이콘" width="96" height="96" loading="lazy"/></p>
+<p><strong>휙 Hwik</strong>은 사진을 즉시 열어 휙휙 넘겨 보는 Windows용 사진 뷰어입니다. 편집 도구가 아니라 <strong>보는 도구</strong>이고, 빠르고 가벼운 것을 무엇보다 앞에 두었습니다.</p>
+<h2>다운로드</h2>
+<p><strong><a href="/uploads/hwik/hwik-1.0.zip">⬇ 휙 Hwik 1.0 내려받기 (hwik-1.0.zip, 464 KB)</a></strong></p>
+<ul>
+<li>버전: 1.0</li>
+<li>지원: 64비트 Windows 10 / 11</li>
+<li>압축 파일 안에는 <code>hwik.exe</code> 하나만 들어 있습니다. 런타임을 따로 설치할 필요가 없습니다.</li>
+<li>SHA-256: <code>ceac12871e9ad721bc8410146b39f07803ae454c5a6bf81f1a08545a2c516336</code></li>
+</ul>
+<blockquote>
+<p>코드 서명이 되어 있지 않은 개인 프로그램이라, 처음 실행할 때 Windows SmartScreen이 &quot;Windows의 PC 보호&quot; 창을 띄울 수 있습니다. 그럴 때는 <strong>[추가 정보] → [실행]</strong> 을 누르면 됩니다.</p>
+</blockquote>
+<h2>이런 점이 좋습니다</h2>
+<ul>
+<li><strong>빠릅니다.</strong> 실행해서 첫 사진이 뜨기까지 약 0.1초, 미리 읽어 둔 다음 장으로 넘어가는 데는 몇 ms면 됩니다. 휠로 계속 넘기다 큰 사진을 만나도 창이 멈추지 않습니다.</li>
+<li><strong>가볍습니다.</strong> 실행 파일 하나가 1 MB도 되지 않고, 가만히 두면 CPU를 쓰지 않습니다. 백그라운드 서비스나 자동 실행, 인덱싱이 없습니다.</li>
+<li><strong>원본을 건드리지 않습니다.</strong> 회전도 화면 표시만 바꾸고 파일은 그대로 둡니다.</li>
+<li><strong>색을 바르게 보여 줍니다.</strong> 사진에 든 ICC 프로파일을 반영하고, 16bit TIFF나 RAW의 계조를 뭉개지 않습니다.</li>
+<li><strong>설치 없이 씁니다.</strong> 파일 하나를 복사하면 끝입니다. 회사 PC처럼 설치 권한이 없는 곳에서도 돌아갑니다.</li>
+</ul>
+<h2>여는 형식</h2>
+<p>JPEG, PNG, GIF(애니메이션 포함), BMP, TIFF(여러 장 포함), WebP, HEIF/HEIC, AVIF, JPEG XL, 그리고 카메라 RAW(ARW, CR2, CR3, NEF, DNG, ORF, RAF, RW2)를 엽니다.</p>
+<ul>
+<li>WebP·HEIF·AVIF·JPEG XL은 Windows의 코덱을 쓰므로 Microsoft Store의 이미지 확장이 설치되어 있어야 열립니다.</li>
+<li><strong>카메라 RAW는 코덱이 없어도 열립니다.</strong> 파일 안에 든 미리 보기 그림을 휙이 직접 꺼내 바로 띄웁니다. RAW 코덱이 있으면 잠시 뒤 센서 값에서 현상한 그림으로 바꿔 보여 줍니다.</li>
+</ul>
+<h2>사용법</h2>
+<ol>
+<li>압축을 풀고 <code>hwik.exe</code>에 사진 파일이나 폴더를 끌어다 놓습니다. 명령줄에서 <code>hwik.exe 사진.jpg</code>처럼 열어도 됩니다.</li>
+<li>사진 하나를 열면 <strong>같은 폴더의 사진이 자동으로 목록이 됩니다.</strong> 방향키나 휠로 앞뒤를 넘깁니다.</li>
+<li>조작이 기억나지 않으면 <code>Tab</code>을 누르세요. 사용법이 화면에 겹쳐 뜹니다.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th scope="col">조작</th><th scope="col">하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>←</code> <code>→</code>, <code>PageUp</code> <code>PageDown</code>, 휠</td><td>이전 / 다음 사진 (끝에 닿으면 반대쪽으로 돕니다)</td>
+</tr>
+<tr>
+<td><code>Home</code> <code>End</code></td><td>폴더의 처음 / 마지막</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+휠, <code>+</code> <code>-</code></td><td>확대 / 축소 (휠은 커서 자리를 기준으로)</td>
+</tr>
+<tr>
+<td>마우스로 끌기</td><td>확대한 상태에서 이동</td>
+</tr>
+<tr>
+<td><code>0</code> / <code>1</code></td><td>화면 맞춤 / 원본 크기 1:1</td>
+</tr>
+<tr>
+<td><code>F11</code>, <code>Enter</code>, 두 번 누르기, 휠 버튼</td><td>전체 화면</td>
+</tr>
+<tr>
+<td><code>I</code></td><td>사진 정보 (촬영 일시, 카메라·렌즈, 노출)</td>
+</tr>
+<tr>
+<td><code>R</code>, <code>Shift</code>+<code>R</code></td><td>90도 회전 (화면에서만)</td>
+</tr>
+<tr>
+<td><code>Space</code></td><td>슬라이드쇼 (기본 3초 간격)</td>
+</tr>
+<tr>
+<td><code>P</code></td><td>애니메이션 GIF 멈춤 / 재생</td>
+</tr>
+<tr>
+<td><code>Ctrl</code>+<code>PageUp</code> <code>PageDown</code></td><td>여러 장이 든 TIFF의 이전 / 다음 장</td>
+</tr>
+<tr>
+<td><code>Tab</code></td><td>사용법 보기</td>
+</tr>
+<tr>
+<td><code>Esc</code></td><td>사용법 닫기 → 전체 화면 해제 → 종료</td>
+</tr>
+</tbody>
+</table>
+<h2>설치해서 쓰기 (선택)</h2>
+<p>그냥 복사해서 써도 되지만, 탐색기에서 사진을 두 번 눌러 휙으로 열고 싶다면 PowerShell에서 한 줄이면 됩니다.</p>
+<pre><code class="language-powershell">.\hwik.exe --install
+</code></pre>
+<p>관리자 권한 없이 <code>%LOCALAPPDATA%\Programs\hwik</code>에 자기를 복사하고, 시작 메뉴와 [보내기] 메뉴에 바로 가기를 만들고, [연결 프로그램] 목록에 이름을 올립니다. 마지막으로 설정의 <strong>[기본 앱]</strong> 을 열어 주니, 거기서 휙을 고르면 사진을 두 번 눌러 열 때 휙이 뜹니다. 기본 앱은 프로그램이 멋대로 바꾸지 않고 사용자가 직접 고르게 했습니다.</p>
+<p>지울 때는 <strong>설정 → 앱 → 설치된 앱</strong> 에서 휙 Hwik을 [제거]하거나 아래처럼 실행합니다. 등록, 바로 가기, 설치한 파일을 모두 되돌립니다.</p>
+<pre><code class="language-powershell">&amp; &quot;$env:LOCALAPPDATA\Programs\hwik\hwik.exe&quot; --uninstall
+</code></pre>
+<p><code>hwik.exe --help</code>를 실행하면 그 밖의 실행 옵션(전체 화면으로 시작, 슬라이드쇼 간격, 이 PC에서 열 수 있는 형식 확인 <code>--codec-info</code> 등)을 볼 수 있습니다.</p>
+</article>
+</main>
+<hr>
+<footer><p><a href="/">말랑의 블로그</a> · <a href="https://www.malrang.net/">말랑의 홈페이지</a></p></footer>
+</body>
+</html>

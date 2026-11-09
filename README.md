@@ -1,43 +1,35 @@
-# blog.malrang.net
+# 말랑의 블로그
 
-개발과 일상을 기록하는 개인 블로그입니다. Next.js App Router, SQLite, Drizzle ORM을 사용합니다.
+HTML 파일을 직접 편집하는 정적 블로그입니다. 프레임워크, JavaScript, 패키지 설치, 빌드, 데이터베이스가 필요하지 않습니다.
 
-## Requirements
+`public/`이 사이트 전체입니다. 제목, 문단, 목록, 링크, 표 등 기본 HTML 요소를 사용하며, `style.css`는 한글 글꼴·줄 간격·본문 너비와 표에만 최소한의 스타일을 더합니다. 글꼴은 설치된 Noto Sans KR, Noto Sans CJK KR, Apple SD Gothic Neo, 맑은 고딕 순으로 사용하고, 마지막에는 시스템 sans-serif를 사용합니다. 외부 웹폰트나 스크립트를 요청하지 않습니다.
 
-- Node.js 20.9 or newer
-- npm 10 or newer
+화면 참고: [CERN의 HTML Tags](https://info.cern.ch/hypertext/WWW/MarkUp/Tags.html).
 
-## Development
+## 파일
 
-```bash
-cp .env.example .env.local
-npm install
-npm run dev
+- `public/index.html`: 글 목록
+- `public/posts/*.html`: 본문
+- `public/categories/`, `public/tags/`: 분류별 글 목록
+- `public/uploads/`: 공개 글에 필요한 이미지와 다운로드
+- `public/rss.xml`, `public/sitemap.xml`, `public/robots.txt`: 구독과 검색
+- `deploy/blog.conf`: 기존 Nginx에 추가하는 블로그 가상 호스트
+
+## 미리 보기
+
+```sh
+docker compose up -d
 ```
 
-Then open http://localhost:3000. `SESSION_SECRET` is required and must be a fresh 32+ character value; generate it with `openssl rand -base64 48`. Set `ADMIN_USERNAME` and an `ADMIN_PASSWORD` of at least 8 characters before `npm run db:bootstrap-admin`. To change an existing account's password, run `npm run db:reset-admin-password` with the same variables.
+<http://localhost:8081>을 엽니다. 이 Compose는 로컬 미리 보기 전용입니다. 운영 사이트는 기존 `malrang-www` Nginx가 제공합니다.
 
-## Checks
-
-```bash
-npm run lint
-npm run typecheck
-npm test
-npm run build
+```sh
+docker compose exec -T preview nginx -t
+docker compose down
 ```
 
-## Database
+## 글 작성과 배포
 
-`DATABASE_URL` accepts a SQLite path and defaults to `./data/blog.db`.
+[글 작성 안내](docs/WRITING.md), [배포·복구 안내](docs/DEPLOYMENT.md)를 참고하세요. 운영 서버는 `public/`을 읽기 전용으로 마운트하므로, 해당 폴더를 수정하면 빌드 없이 반영됩니다.
 
-```bash
-npm run db:generate
-npm run db:migrate
-npm run db:seed
-```
-
-## Production deployment
-
-Production packaging is in `Dockerfile` and `compose.yaml`. The image runs Next standalone as a non-root `node` user, mounts `./data` and `./uploads`, and exposes only internal port 3000. It does not publish host ports 80/443. Set `SESSION_SECRET` and optionally `REVERSE_PROXY_NETWORK` in an untracked `.env`, then run the migration and startup commands in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md). The existing reverse proxy must route `blog.malrang.net` to `blog:3000` on the same external Docker network. Health is `GET /api/health`; it returns 503 until the database is reachable and migrations have created their ledger.
-
-Never put secrets in Git. Use `scripts/backup-db.sh` and `scripts/restore-db.sh` for SQLite backup/restore; see the deployment guide for retention and recovery steps.
+기존 공개 글과 첨부 파일을 이관했습니다. 비공개 글과 이전 소스·미커밋 변경·DB는 Git에서 제외된 `backups/`에 보존되어 있습니다. `backups/LATEST_STATIC_MIGRATION`에는 이번 전환 백업 경로가 기록됩니다. 로그인, 관리자 편집기, API는 더 이상 제공하지 않습니다.
